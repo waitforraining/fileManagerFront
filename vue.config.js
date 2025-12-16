@@ -32,9 +32,16 @@ module.exports = {
   devServer: {
     port: port,
     open: true,
+    hot: true,
+    host: '0.0.0.0',
     overlay: {
       warnings: false,
       errors: true
+    },
+    watchOptions: { // 3.x 用 watchOptions 而非 watchFiles
+      poll: true, // 开启轮询（容器内必须）
+      interval: 200, // 轮询间隔（毫秒）
+      ignored: /node_modules/ // 忽略监听 node_modules（提升性能）
     },
     before: require('./mock/mock-server.js')
   },

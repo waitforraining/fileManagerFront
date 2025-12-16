@@ -1,0 +1,27 @@
+# 前端子项目 frontend/.dockerignore
+# 1. 依赖目录（容器内会重新安装，无需复制）
+node_modules/
+# 2. 打包产物（开发环境不需要，生产环境由容器内构建）
+dist/
+# 3. Git相关（无需复制到容器）
+.git/
+.gitignore
+# 4. 日志/缓存文件
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+# 5. 系统隐藏文件
+.DS_Store
+Thumbs.db
+# 6. 环境变量文件（敏感信息，不复制到容器）
+.env
+.env.*
+!.env.example # 保留示例文件（可选）
+# 7. 编辑器配置文件（无需复制）
+.idea/
+.vscode/
+*.swp
+*.swo
+# 8. 构建缓存
+.eslintcache

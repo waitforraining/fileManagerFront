@@ -8,7 +8,7 @@
 import { mapGetters } from 'vuex'
 
 export default {
-  name: 'Dashboard',
+  name: 'Dash2222board',
   computed: {
     ...mapGetters([
       'name'

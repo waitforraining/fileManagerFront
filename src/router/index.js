@@ -55,110 +55,141 @@ export const constantRoutes = [
     }]
   },
 
-  {
-    path: '/example',
-    component: Layout,
-    redirect: '/example/table',
-    name: 'Example',
-    meta: { title: 'Example', icon: 'el-icon-s-help' },
-    children: [
-      {
-        path: 'table',
-        name: 'Table',
-        component: () => import('@/views/table/index'),
-        meta: { title: 'Table', icon: 'table' }
-      },
-      {
-        path: 'tree',
-        name: 'Tree',
-        component: () => import('@/views/tree/index'),
-        meta: { title: 'Tree', icon: 'tree' }
-      }
-    ]
-  },
+  // {
+  //   path: '/example',
+  //   component: Layout,
+  //   redirect: '/example/table',
+  //   name: 'Example',
+  //   meta: { title: 'Example', icon: 'el-icon-s-help' },
+  //   children: [
+  //     {
+  //       path: 'table',
+  //       name: 'Table',
+  //       component: () => import('@/views/table/index'),
+  //       meta: { title: 'Table', icon: 'table' }
+  //     },
+  //     {
+  //       path: 'tree',
+  //       name: 'Tree',
+  //       component: () => import('@/views/tree/index'),
+  //       meta: { title: 'Tree', icon: 'tree' }
+  //     }
+  //   ]
+  // },
+
+  // {
+  //   path: '/form',
+  //   component: Layout,
+  //   children: [
+  //     {
+  //       path: 'index',
+  //       name: 'Form',
+  //       component: () => import('@/views/form/index'),
+  //       meta: { title: '数据', icon: 'form' }
+  //     }
+  //   ]
+  // },
 
   {
-    path: '/form',
+    path: '/form', // 文件管理主路由
     component: Layout,
+    meta: { title: '存储桶', icon: 'form' }, // 关键：补充子路由meta
     children: [
       {
-        path: 'index',
-        name: 'Form',
+        path: '', // 匹配 /form 根路径
+        name: 'FormHome',
         component: () => import('@/views/form/index'),
-        meta: { title: 'Form', icon: 'form' }
-      }
-    ]
-  },
-
-  {
-    path: '/nested',
-    component: Layout,
-    redirect: '/nested/menu1',
-    name: 'Nested',
-    meta: {
-      title: 'Nested',
-      icon: 'nested'
-    },
-    children: [
-      {
-        path: 'menu1',
-        component: () => import('@/views/nested/menu1/index'), // Parent router-view
-        name: 'Menu1',
-        meta: { title: 'Menu1' },
-        children: [
-          {
-            path: 'menu1-1',
-            component: () => import('@/views/nested/menu1/menu1-1'),
-            name: 'Menu1-1',
-            meta: { title: 'Menu1-1' }
-          },
-          {
-            path: 'menu1-2',
-            component: () => import('@/views/nested/menu1/menu1-2'),
-            name: 'Menu1-2',
-            meta: { title: 'Menu1-2' },
-            children: [
-              {
-                path: 'menu1-2-1',
-                component: () => import('@/views/nested/menu1/menu1-2/menu1-2-1'),
-                name: 'Menu1-2-1',
-                meta: { title: 'Menu1-2-1' }
-              },
-              {
-                path: 'menu1-2-2',
-                component: () => import('@/views/nested/menu1/menu1-2/menu1-2-2'),
-                name: 'Menu1-2-2',
-                meta: { title: 'Menu1-2-2' }
-              }
-            ]
-          },
-          {
-            path: 'menu1-3',
-            component: () => import('@/views/nested/menu1/menu1-3'),
-            name: 'Menu1-3',
-            meta: { title: 'Menu1-3' }
-          }
-        ]
+        props: true,
+        hidden: true
       },
       {
-        path: 'menu2',
-        component: () => import('@/views/nested/menu2/index'),
-        name: 'Menu2',
-        meta: { title: 'menu2' }
+        // 动态路由：支持存储桶 + 文件夹路径参数（* 匹配多级路径）
+        path: ':bucket/:folderPath*',
+        name: 'FileManager',
+        component: () => import('@/views/form/index'), // 你的文件管理组件路径
+        props: true, // 开启props，方便接收路由参数
+        hidden: true
+      },
+      // 默认路由（无文件夹路径时，加载存储桶根目录）
+      {
+        path: ':bucket',
+        name: 'FileManagerRoot',
+        component: () => import('@/views/form/index'),
+        props: true,
+        hidden: true
       }
     ]
   },
 
-  {
-    path: 'external-link',
-    component: Layout,
-    children: [
-      {
-        path: 'https://panjiachen.github.io/vue-element-admin-site/#/',
-        meta: { title: 'External Link', icon: 'link' }
-      }
-    ]
-  },
+  // {
+  //   path: '/nested',
+  //   component: Layout,
+  //   redirect: '/nested/menu1',
+  //   name: 'Nested',
+  //   meta: {
+  //     title: 'Nested',
+  //     icon: 'nested'
+  //   },
+  //   // children: [
+  //   //   {
+  //   //     path: 'menu1',
+  //   //     component: () => import('@/views/nested/menu1/index'), // Parent router-view
+  //   //     name: 'Menu1',
+  //   //     meta: { title: 'Menu1' },
+  //   //     children: [
+  //   //       {
+  //   //         path: 'menu1-1',
+  //   //         component: () => import('@/views/nested/menu1/menu1-1'),
+  //   //         name: 'Menu1-1',
+  //   //         meta: { title: 'Menu1-1' }
+  //   //       },
+  //   //       {
+  //   //         path: 'menu1-2',
+  //   //         component: () => import('@/views/nested/menu1/menu1-2'),
+  //   //         name: 'Menu1-2',
+  //   //         meta: { title: 'Menu1-2' },
+  //   //         children: [
+  //   //           {
+  //   //             path: 'menu1-2-1',
+  //   //             component: () => import('@/views/nested/menu1/menu1-2/menu1-2-1'),
+  //   //             name: 'Menu1-2-1',
+  //   //             meta: { title: 'Menu1-2-1' }
+  //   //           },
+  //   //           {
+  //   //             path: 'menu1-2-2',
+  //   //             component: () => import('@/views/nested/menu1/menu1-2/menu1-2-2'),
+  //   //             name: 'Menu1-2-2',
+  //   //             meta: { title: 'Menu1-2-2' }
+  //   //           }
+  //   //         ]
+  //   //       },
+  //   //       {
+  //   //         path: 'menu1-3',
+  //   //         component: () => import('@/views/nested/menu1/menu1-3'),
+  //   //         name: 'Menu1-3',
+  //   //         meta: { title: 'Menu1-3' }
+  //   //       }
+  //   //     ]
+  //   //   },
+  //   //   {
+  //   //     path: 'menu2',
+  //   //     component: () => import('@/views/nested/menu2/index'),
+  //   //     name: 'Menu2',
+  //   //     meta: { title: 'menu2' }
+  //   //   }
+  //   // ]
+  // },
+
+  // {
+  //   path: 'external-link',
+  //   component: Layout,
+  //   children: [
+  //     {
+  //       path: 'https://panjiachen.github.io/vue-element-admin-site/#/',
+  //       meta: { title: 'External Link', icon: 'link' }
+  //     }
+  //   ]
+  // },
 
   // 404 page must be placed at the end !!!
   { path: '*', redirect: '/404', hidden: true }
